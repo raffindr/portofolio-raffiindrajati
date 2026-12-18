@@ -210,23 +210,43 @@ nav::-webkit-scrollbar { display: none; }
 .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 120px; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; }
 
-.profile-wrap { width: 180px; height: 180px; margin: 0 auto; }
-@media(min-width:768px){ .profile-wrap { width: 220px; height: 220px; } }
-.profile {
-  width: 100%; height: 100%;
-  border-radius: 50%; object-fit: cover;
+/* ===== PHOTO STACK ===== */
+.photo-stack {
+  --size: 180px;
+  position: relative; height: var(--size); width: 100%; max-width: 760px;
+  margin: 0 auto; cursor: pointer; outline: none;
+  transition: height .6s cubic-bezier(.22,1,.36,1);
+}
+@media(min-width:768px){ .photo-stack { --size: 220px; } }
+.photo-stack.open { --size: min(220px, calc((100vw - 80px) / 3)); }
+
+.photo {
+  position: absolute; top: 0; left: 50%;
+  width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2);
+  border-radius: 50%; overflow: hidden;
   border: 5px solid var(--c-soft);
   background: var(--slot-bg);
   box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-  display: block;
-  transition: transform 0.4s;
-  animation: profile-pulse 3s ease-in-out infinite;
+  transition: transform .6s cubic-bezier(.22,1,.36,1), filter .6s ease,
+              width .6s cubic-bezier(.22,1,.36,1), height .6s cubic-bezier(.22,1,.36,1),
+              margin-left .6s cubic-bezier(.22,1,.36,1);
 }
-@keyframes profile-pulse {
-  0%,100% { box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 0 0 0 rgba(169,205,184,0.4); }
-  50%      { box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 0 0 14px rgba(169,205,184,0); }
-}
-.profile:hover { transform: scale(1.06) rotate(2deg); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* tertutup: foto utama di depan, dua foto mengintip di belakang */
+.p-main  { z-index: 3; }
+.p-left  { z-index: 1; transform: translateX(-36%) rotate(-8deg) scale(.88); filter: brightness(.7); }
+.p-right { z-index: 2; transform: translateX(36%)  rotate(8deg)  scale(.88); filter: brightness(.7); }
+.photo-stack:not(.open):hover .p-left  { transform: translateX(-44%) rotate(-10deg) scale(.9); }
+.photo-stack:not(.open):hover .p-right { transform: translateX(44%)  rotate(10deg)  scale(.9); }
+
+/* terbuka: ketiganya sejajar dan jelas */
+.photo-stack.open .p-left  { transform: translateX(calc(-100% - 16px)); filter: none; }
+.photo-stack.open .p-right { transform: translateX(calc(100% + 16px));  filter: none; }
+.photo-stack:focus-visible .p-main { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.photo-hint { margin-top: 14px; font-size: 12px; color: var(--text-muted); letter-spacing: .3px; }
+@media (prefers-reduced-motion: reduce) { .photo, .photo-stack { transition: none; } }
 
 .hero-title { font-size: clamp(28px, 6vw, 58px); font-weight: 800; margin-top: 1.5rem; line-height: 1.15; }
 .hero-title span { color: var(--accent); }
@@ -499,9 +519,12 @@ footer a { color: var(--accent); font-weight: 600; }
 <section id="home" class="hero section">
   <div class="container">
     <div class="hero-inner">
-      <div class="profile-wrap fade">
-        <img src="foto.jpg" alt="Raffi Indrajati" class="profile" onerror="this.removeAttribute('src')">
+      <div class="photo-stack fade" id="photoStack" role="button" tabindex="0" aria-expanded="false" aria-label="Lihat semua foto">
+        <div class="photo p-left"><img src="foto-2.jpg" alt="Raffi Indrajati 2" onerror="this.removeAttribute('src')"></div>
+        <div class="photo p-right"><img src="foto-3.jpg" alt="Raffi Indrajati 3" onerror="this.removeAttribute('src')"></div>
+        <div class="photo p-main"><img src="foto.jpg" alt="Raffi Indrajati" onerror="this.removeAttribute('src')"></div>
       </div>
+      <p class="photo-hint" id="photoHint">Klik foto untuk melihat semua</p>
       <h1 class="hero-title fade">Hi, I'm <span>Raffi Indrajati</span></h1>
       <p id="typing" class="fade"></p>
       <div class="socials fade">
@@ -983,7 +1006,7 @@ var PROJECTS = [
     ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
     requestAnimationFrame(follow);
   })();
-  var sel = 'a,button,.flip-card,.info-card,.skill-card,.social-btn,.cert-card,.exp-card,.stat-box';
+  var sel = 'a,button,.flip-card,.info-card,.skill-card,.photo-stack,.social-btn,.cert-card,.exp-card,.stat-box';
   document.addEventListener('mouseover', function(e){ if (e.target.closest(sel)) ring.classList.add('hover'); });
   document.addEventListener('mouseout',  function(e){ if (e.target.closest(sel)) ring.classList.remove('hover'); });
 })();
@@ -1082,6 +1105,21 @@ function closeModal(){
 }
 function handleOverlayClick(e){ if (e.target === document.getElementById('modal')) closeModal(); }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+/* ===== PHOTO STACK ===== */
+(function(){
+  var stack = document.getElementById('photoStack'), hint = document.getElementById('photoHint');
+  function setOpen(open){
+    stack.classList.toggle('open', open);
+    stack.setAttribute('aria-expanded', open);
+    hint.textContent = open ? 'Klik lagi untuk menutup' : 'Klik foto untuk melihat semua';
+  }
+  stack.addEventListener('click', function(){ setOpen(!stack.classList.contains('open')); });
+  stack.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setOpen(!stack.classList.contains('open')); }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
 </script>
 </body>
 </html>
