@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raffi Indrajati – Mechanical, Surface &amp; Material Engineer</title>
+<meta name="description" content="Portfolio of Raffi Indrajati: mechanical engineer focused on structure, surface and material engineering, with CAD and finite element analysis experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#F9BC40;--bg:#fff;--soft:#f4f3ef;--ink:#1a1a1a;--mute:#5b5b55;--line:#1a1a1a;--on-amber:#1a1a1a}
+:root[data-theme="dark"]{--bg:#151515;--soft:#202020;--ink:#f1f0ec;--mute:#a9a8a0;--line:#f1f0ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--soft:#202020;--ink:#f1f0ec;--mute:#a9a8a0;--line:#f1f0ec}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.1;margin:0}
+p{margin:0 0 .8em;max-width:68ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:5px}
+#theme{background:none;border:2px solid var(--line);color:var(--ink);border-radius:6px;padding:2px 10px;font:inherit;font-size:14px;cursor:pointer}
+
+/* hero */
+.hero{background:var(--amber);color:var(--on-amber);padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:900;font-stretch:75%;letter-spacing:-.02em}
+.hero .role{font-size:1.25rem;font-weight:600;margin:18px 0 10px}
+.hero p{font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:10px 18px;border:2px solid #1a1a1a;border-radius:6px;text-decoration:none;font-weight:700;color:#1a1a1a}
+.btn.fill{background:#1a1a1a;color:#fff}
+.btn:hover{box-shadow:4px 4px 0 #1a1a1a}
+.tb{border:2px solid #1a1a1a;background:rgba(255,255,255,.35);font-size:15px}
+.tb div{display:grid;grid-template-columns:110px 1fr;border-bottom:2px solid #1a1a1a}
+.tb div:last-child{border:0}
+.tb dt,.tb dd{margin:0;padding:8px 12px}
+.tb dt{font-weight:700;border-right:2px solid #1a1a1a}
+.photo{width:100%;max-height:260px;object-fit:cover;border:2px solid #1a1a1a;border-bottom:0;display:block}
+
+/* sections */
+section{padding:72px 0;border-bottom:2px solid var(--line)}
+section:nth-of-type(even){background:var(--soft)}
+h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;font-stretch:80%;margin-bottom:32px;display:inline-block;box-shadow:inset 0 -.32em 0 var(--amber)}
+h3{font-size:1.25rem;font-weight:700}
+.sub{color:var(--mute);margin:4px 0 12px;font-size:.97rem}
+ul{padding-left:1.1em;margin:0 0 .8em;max-width:68ch}
+li{margin-bottom:.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.box{border:2px solid var(--line);background:var(--bg);padding:20px}
+.box h3{margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.tags li{background:var(--amber);color:var(--on-amber);padding:3px 12px;font-weight:600;font-size:.9rem;margin:0}
+
+/* timeline */
+.tl{border-left:4px solid var(--amber);margin-left:6px}
+.item{position:relative;padding:0 0 36px 28px}
+.item:last-child{padding-bottom:0}
+.item::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--amber);border:3px solid var(--line)}
+.date{font-weight:600;font-size:.92rem;color:var(--mute)}
+.pubs{border:2px dashed var(--line);padding:12px 16px;margin-top:12px;max-width:68ch}
+.pubs p{margin:0 0 .6em;font-size:.97rem}
+.pubs p:last-child{margin:0}
+
+/* projects */
+details{border:2px solid var(--line);background:var(--bg);margin-bottom:16px}
+summary{cursor:pointer;padding:18px 20px;font-weight:700;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details[open] summary{background:var(--amber);color:var(--on-amber)}
+.pbody{padding:20px;display:grid;gap:4px}
+table{border-collapse:collapse;margin:10px 0;font-size:.95rem;max-width:100%}
+th,td{border:2px solid var(--line);padding:6px 12px;text-align:left}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+
+/* certificates */
+.cert{margin:0}
+.cert img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--line);display:block;background:var(--soft)}
+.cert figcaption{margin-top:8px;font-weight:600;font-size:.95rem}
+.cert figcaption span{display:block;font-weight:400;color:var(--mute)}
+
+footer{background:#1a1a1a;color:#fff;padding:48px 0}
+footer h2{box-shadow:inset 0 -.32em 0 var(--amber);margin-bottom:16px}
+footer a{margin-right:20px}
+
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:48px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>RI</b>
+    <a href="#introduction">Introduction</a>
+    <a href="#experience">Professional</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#projects">Projects</a>
+    <a href="#rewards">Rewards</a>
+    <button id="theme" type="button" aria-label="Toggle dark mode">Dark</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Raffi Indrajati</h1>
+      <p class="role">Mechanical Engineer | Surface and Material Engineer | Structural Engineer</p>
+      <p>I build finite element models and design structures to understand how materials wear, fail, and last longer.</p>
+      <div class="btns">
+        <a class="btn fill" href="mailto:indrajatiraffi@gmail.com">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/raffiindrajati" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#projects">See projects</a>
+      </div>
+    </div>
+    <div>
+      <img class="photo" src="assets/foto.jpg" alt="Portrait of Raffi Indrajati" onerror="this.style.display='none'">
+      <dl class="tb" style="margin:0">
+        <div><dt>Education</dt><dd>B.Eng. Mechanical Engineering, UPN Veteran Jakarta</dd></div>
+        <div><dt>GPA</dt><dd>3.64 / 4.00</dd></div>
+        <div><dt>Focus</dt><dd>Structure, surface &amp; material engineering</dd></div>
+        <div><dt>Tools</dt><dd>SolidWorks, AutoCAD, ANSYS, LS-DYNA</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1. INTRODUCTION -->
+<section id="introduction">
+  <div class="wrap">
+    <h2>Introduction</h2>
+    <p>I am a mechanical engineering student focused on structure and material engineering, with hands-on experience in 3D CAD (SolidWorks, AutoCAD) and finite element analysis (LS-DYNA, ANSYS). As a former Assistant Researcher, I built FEA models of erosion in coated superalloys, resulting in a first-author and a co-authored journal paper. I also led a bearing failure analysis during my internship at Pertamina and served as Chairman of HMTM UPNVJ.</p>
+    <p>I keep learning, and I work with teamwork, integrity, and a growth mindset.</p>
+    <div class="grid" style="margin-top:28px">
+      <div class="box">
+        <h3>Education</h3>
+        <p><b>Bachelor of Mechanical Engineering</b><br>UPN Veteran Jakarta<br>GPA 3.64 / 4.00</p>
+        <p><b>High School Diploma</b><br>SMA Negeri 3 Depok<br>Grade 89.00</p>
+      </div>
+      <div class="box">
+        <h3>Skills</h3>
+        <ul class="tags">
+          <li>SolidWorks</li><li>AutoCAD</li><li>ANSYS</li><li>LS-DYNA</li>
+        </ul>
+        <p>Workshop: tensile testing machine, hardness testing machine, sandblast erosion machine.</p>
+      </div>
+      <div class="box">
+        <h3>Interests</h3>
+        <ul>
+          <li>Mechanical Engineer</li><li>Quality Control</li><li>Maintenance Engineer</li>
+          <li>Research and Development</li><li>Surface and Material Engineering</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROFESSIONAL EXPERIENCES -->
+<section id="experience">
+  <div class="wrap">
+    <h2>Professional Experiences</h2>
+    <div class="tl">
+      <article class="item">
+        <h3>R&amp;D Structure and Material Engineering</h3>
+        <div class="sub">PT United Tractors Pandu Engineering (PATRIA), member of ASTRA</div>
+        <ul>
+          <li><b>Concept development:</b> identified key technical issues, defined the structure's main functions and sub-functions, combined solution principles into concept variations, and selected the best one against technical criteria.</li>
+          <li><b>Design and engineering analysis:</b> turned the selected concept into a 3D layout in SolidWorks, chose components and raw materials, and verified performance with FEA before production.</li>
+          <li><b>Manufacturing documentation:</b> prepared manufacturing drawings, material lists, and specification sheets for the production team.</li>
+        </ul>
+        <p class="sub">Work samples: cabin tilting safety bar installation guide, sweeping station FEA, charging station canopy design.</p>
+      </article>
+
+      <article class="item">
+        <h3>Assistant Researcher</h3>
+        <div class="sub">Applied Material Research Group, UPN Veteran Jakarta</div>
+        <ul>
+          <li>Researched tribology, surface engineering, erosion, wear, and protective coatings for advanced engineering materials.</li>
+          <li>Analyzed material performance with experimental testing, numerical simulation, and failure analysis.</li>
+          <li>Authored and co-authored scientific journal manuscripts.</li>
+        </ul>
+        <div class="pubs">
+          <p><b>Publications</b></p>
+          <p>Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings — <i>Jurnal Asiimetrik</i></p>
+          <p>Erosion Behavior of Cr₃C₂-NiCr Coated GH4720Li Superalloy Under Different Impact Angles and Erodent Sizes: A Finite Element Analysis — <i>REM Jurnal (Rekayasa Energi Manufaktur)</i>, Universitas Muhammadiyah Sidoarjo</p>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3>Maintenance Execution Intern</h3>
+        <div class="sub">PT Kilang Pertamina International RU IV Cilacap · 1 Jul – 14 Aug 2025</div>
+        <p><b>Research title:</b> <i>Analisis Kerusakan Bearing Non-Drive End Fin-Fan 102-E-520 PT. KPI RU IV Cilacap</i></p>
+        <ul>
+          <li>Led a failure analysis, visual and mechanical, of a fin-fan non-drive-end bearing that failed from abrasive wear and rotational vibration.</li>
+          <li>Found root causes with a fishbone diagram supported by FEA, and compared actual bearing service life with predicted life.</li>
+          <li>Result: operating conditions, material degradation, and loading together accelerate failure. Recommended scheduled lubrication, periodic inspection and condition monitoring, and timely replacement of damaged parts.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LEADERSHIP -->
+<section id="leadership">
+  <div class="wrap">
+    <h2>Leadership Experiences</h2>
+    <div class="tl">
+      <article class="item">
+        <div class="date">Jan 2025 – Jan 2026</div>
+        <h3>Chairman, HMTM UPNVJ 2025 “Andakara Askara”</h3>
+        <div class="sub">Himpunan Mahasiswa Teknik Mesin, UPN Veteran Jakarta</div>
+        <ul>
+          <li>Led an organization of 70+ members across 7 divisions, set strategic direction, and oversaw programs toward two goals: “Berdaya” (developing competitive students) and “Berdampak” (benefiting students and the community).</li>
+          <li>Acted as the main liaison between students, faculty, and alumni.</li>
+          <li>Planned and ran 30+ academic, professional, and organizational programs in one term.</li>
+        </ul>
+        <p><a href="https://hmtm.upnvj.com" target="_blank" rel="noopener">hmtm.upnvj.com</a> · Instagram <a href="https://instagram.com/hmtm.upnvj" target="_blank" rel="noopener">@hmtm.upnvj</a></p>
+      </article>
+
+      <article class="item">
+        <div class="date">Aug 2024 – Dec 2024</div>
+        <h3>Project Officer, Mechanical Festival HMTM UPNVJ 2024</h3>
+        <ul>
+          <li>Developed the event concept and led 60+ committee members through delivery.</li>
+          <li>Created the theme “Clean Solution, Green Evolution” and ran a national seminar with industry experts on renewable energy.</li>
+          <li>Directed a music festival for the department's anniversary that brought together students, alumni, and IKBM.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="date">Feb 2024 – Nov 2024</div>
+        <h3>Head of Community Social Department, BEM FT 2024</h3>
+        <ul>
+          <li>Led and mentored a team of 5: task delegation, performance monitoring, and cross-functional coordination.</li>
+          <li>Delivered five initiatives: three signature programs (Teknik Berbagi, Engineering Caring, O2) and two operational ones (Edaran Sosmas, Eco-Neering).</li>
+          <li>Won <b>Niskala Awards Volume 2, Best Department Head</b>.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <details open>
+      <summary>Erosive Wear of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating</summary>
+      <div class="pbody">
+        <p><b>Background.</b> SS316 resists corrosion well but still suffers erosive wear from repeated solid-particle impacts, a common problem in oil and gas. Laser cladding produces dense coatings with strong mechanical and wear properties.</p>
+        <p><b>Objective.</b> Compare the erosive wear of SS316 before and after a laser-cladded 60WC-33Ni-3.5Cr-1.5Si coating, using erosion testing and material characterization.</p>
+        <p><b>Results.</b> At a 90° impact angle, the average erosion rate fell from 0.1420 to 0.0689 cm³/kg (about 51% lower). Hardness drops from the coating into the base metal.</p>
+        <div class="scroll"><table>
+          <tr><th>Zone</th><th>Coating</th><th>Transition</th><th>Base metal 1</th><th>Base metal 2</th></tr>
+          <tr><td>Hardness (HV)</td><td>852.61</td><td>411.78</td><td>171.98</td><td>165.16</td></tr>
+        </table></div>
+        <ul class="tags"><li>Laser cladding</li><li>Erosion testing</li><li>SEM</li><li>Hardness testing</li></ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>FEA of Abrasive Wear on SKD11 Tool Steel with Ti and Cr Based Hard Coatings</summary>
+      <div class="pbody">
+        <p><b>Background.</b> Abrasive wear shortens the life of tooling and raises maintenance cost. Ti- and Cr-based hard coatings are widely used, but numerical comparisons across coating materials are limited.</p>
+        <p><b>Objective.</b> Run single-asperity scratch simulations on SKD11 coated with TiN, TiAlN, CrN, and AlCrN. Compare stress distribution, plastic deformation, and wear to find the most effective coating.</p>
+        <ul class="tags"><li>FEA</li><li>Scratch simulation</li><li>TiN · TiAlN · CrN · AlCrN</li></ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Integrated Rice Thresher and Dryer Machine (IRTD)</summary>
+      <div class="pbody">
+        <p><b>Background.</b> Indonesia is the world's fourth-largest rice consumer, and rice imports keep rising. Threshing and drying are usually separate steps, which adds processing time, cost, and post-harvest loss.</p>
+        <p><b>Solution.</b> The IRTD combines both steps in one machine.</p>
+        <ul>
+          <li>1 HP electric motor drives the threshing unit.</li>
+          <li>Threshing drum: 12 wooden bars with steel nails, rotating at about 700 rpm.</li>
+          <li>Drying unit: LPG infrared burner at an optimum 78 °C.</li>
+        </ul>
+        <ul class="tags"><li>Machine design</li><li>Agricultural engineering</li></ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Laboratory Assistant, Engineering Materials Laboratory UPNVJ (2025)</summary>
+      <div class="pbody">
+        <p><b>Module development and equipment maintenance.</b> Refined lab modules with the lecturer, and calibrated and maintained hardness testing equipment for reliable, safe use.</p>
+        <p><b>Instruction and mentorship.</b> Supervised 130+ undergraduate students in hardness testing and characterization, guiding data collection, analysis, and technical reporting.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 5. REWARDS & CERTIFICATES -->
+<section id="rewards">
+  <div class="wrap">
+    <h2>Rewards &amp; Certificates</h2>
+    <div class="grid">
+      <figure class="cert">
+        <img src="assets/cert-juara-kimnas.jpg" alt="Certificate: 3rd place, food category, National Student Innovation Competition" loading="lazy" onerror="this.style.visibility='hidden'">
+        <figcaption>3rd Place, Food Category, National Student Innovation Competition<span>Universitas Tidar · 3 Nov 2023 · 25 universities from 14 provinces</span></figcaption>
+      </figure>
+      <figure class="cert">
+        <img src="assets/cert-pertamina.jpg" alt="Internship certificate, PT Kilang Pertamina International RU IV Cilacap" loading="lazy" onerror="this.style.visibility='hidden'">
+        <figcaption>Internship Certificate<span>PT Kilang Pertamina International RU IV Cilacap · 8 Oct 2025</span></figcaption>
+      </figure>
+      <figure class="cert">
+        <img src="assets/cert-lab-assistant.jpg" alt="Certificate: Engineering Materials Laboratory Assistant" loading="lazy" onerror="this.style.visibility='hidden'">
+        <figcaption>Engineering Materials Laboratory Assistant<span>Faculty of Engineering UPNVJ · 14 Apr 2025</span></figcaption>
+      </figure>
+      <figure class="cert">
+        <img src="assets/cert-ketua-hmtm.jpg" alt="Certificate: Chairman of HMTM UPNVJ 2025" loading="lazy" onerror="this.style.visibility='hidden'">
+        <figcaption>Chairman of HMTM UPNVJ 2025<span>Faculty of Engineering UPNVJ · 10 Jan 2026</span></figcaption>
+      </figure>
+      <figure class="cert">
+        <img src="assets/cert-bem-sosmas.jpg" alt="Certificate: Head of Community Social Department, BEM FT 2024" loading="lazy" onerror="this.style.visibility='hidden'">
+        <figcaption>Head of Community Social Department, BEM FT 2024<span>Faculty of Engineering UPNVJ · 10 Jan 2025</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p><a href="mailto:indrajatiraffi@gmail.com">indrajatiraffi@gmail.com</a>
+    <a href="https://linkedin.com/in/raffiindrajati" target="_blank" rel="noopener">linkedin.com/in/raffiindrajati</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=isDark()?'Light':'Dark'}
+  btn.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');label()});
+  label();
+})();
+</script>
+</body>
+</html>
