@@ -262,7 +262,7 @@ nav::-webkit-scrollbar { display: none; }
 .stat-number { font-size: 40px; font-weight: 800; line-height: 1; color: var(--accent); }
 .stat-label  { font-size: 13px; margin-top: 8px; color: var(--text-muted); }
 
-/* ===== INTRO INFO (Education / Skills / Interest / Contact) ===== */
+/* ===== INTRO INFO (Education / Interest / Contact) ===== */
 .info-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 3rem; width: 100%; text-align: left; }
 @media(min-width: 768px) { .info-grid { grid-template-columns: 1fr 1fr; } }
 .info-card {
@@ -279,6 +279,29 @@ nav::-webkit-scrollbar { display: none; }
 .info-card a { color: inherit; font-weight: 600; }
 .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
+/* ===== SKILLS ===== */
+.skills-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media(min-width: 768px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+.skill-card {
+  background: var(--card-bg); color: var(--card-text);
+  padding: 26px; border-radius: 20px;
+  transition: transform 0.3s, box-shadow 0.35s;
+}
+.skill-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.22); }
+.skill-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.skill-card h3::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--c-mid); display: inline-block; }
+.skill-card p { font-size: 14px; line-height: 1.75; opacity: 0.8; }
+.logo-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.logo-tile {
+  width: 84px; height: 84px; padding: 12px;
+  background: #fff; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  transition: transform 0.3s;
+}
+.logo-tile:hover { transform: translateY(-4px) scale(1.05); }
+.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+   
 /* ===== SECTION HEADING ===== */
 .section-heading {
   font-size: clamp(26px, 4vw, 40px); font-weight: 800;
@@ -463,6 +486,7 @@ footer a { color: var(--accent); font-weight: 600; }
 <nav>
   <div id="navMenu">
     <a href="#home"          class="nav-link active">Home</a>
+    <a href="#skills"        class="nav-link">Skills</a>
     <a href="#professional"  class="nav-link">Professional Experiences</a>
     <a href="#organizational" class="nav-link">Organizational Experiences</a>
     <a href="#projects"      class="nav-link">Projects</a>
@@ -508,17 +532,6 @@ footer a { color: var(--accent); font-weight: 600; }
           <p class="sub">Grade: 89.00</p>
         </div>
         <div class="info-card fade">
-          <h3>Skills</h3>
-          <ul>
-            <li>CAD Modelling (AutoCAD &amp; SolidWorks)</li>
-            <li>CAE Analysis (ANSYS &amp; LS-DYNA)</li>
-            <li>Workshop Skills (Tensile Testing Machine, Hardness Testing Machine, &amp; Sandblast Erosion Machine)</li>
-          </ul>
-          <div class="skill-chips">
-            <span class="tag">AutoCAD</span><span class="tag">SolidWorks</span><span class="tag">ANSYS</span><span class="tag">LS-DYNA</span>
-          </div>
-        </div>
-        <div class="info-card fade">
           <h3>Interest</h3>
           <p>Mechanical Engineer, Quality Control, Maintenance Engineer, Research and Development, Surface and Material Engineering</p>
         </div>
@@ -532,6 +545,44 @@ footer a { color: var(--accent); font-weight: 600; }
   </div>
 </section>
 
+<!-- ===================== SKILLS ===================== -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-heading fade">Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card fade">
+        <h3>Maintenance &amp; Reliability</h3>
+        <p>Preventive and corrective maintenance, root cause analysis (RCA), failure analysis, condition monitoring.</p>
+      </div>
+
+      <div class="skill-card fade">
+        <h3>CAD &amp; CAE</h3>
+        <div class="logo-row">
+          <div class="logo-tile"><img src="img/skills/autocad.png" alt="AutoCAD" onerror="this.removeAttribute('src')"></div>
+          <div class="logo-tile"><img src="img/skills/solidworks.png" alt="SolidWorks" onerror="this.removeAttribute('src')"></div>
+          <div class="logo-tile"><img src="img/skills/ansys.png" alt="ANSYS" onerror="this.removeAttribute('src')"></div>
+          <div class="logo-tile"><img src="img/skills/lsdyna.png" alt="LS-DYNA" onerror="this.removeAttribute('src')"></div>
+        </div>
+      </div>
+
+      <div class="skill-card fade">
+        <h3>Testing &amp; Workshop</h3>
+        <p>Tensile testing, hardness testing, sandblast erosion testing, material characterization.</p>
+      </div>
+
+      <div class="skill-card fade">
+        <h3>Technical Documentation</h3>
+        <div class="logo-row">
+          <div class="logo-tile"><img src="img/skills/msoffice.png" alt="Microsoft Office" onerror="this.removeAttribute('src')"></div>
+          <div class="logo-tile"><img src="img/skills/canva.png" alt="Canva" onerror="this.removeAttribute('src')"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+   
 <!-- ===================== 2. PROFESSIONAL EXPERIENCES ===================== -->
 <section id="professional" class="section">
   <div class="container">
@@ -935,7 +986,7 @@ var PROJECTS = [
     ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
     requestAnimationFrame(follow);
   })();
-  var sel = 'a,button,.flip-card,.info-card,.social-btn,.cert-card,.exp-card,.stat-box';
+  var sel = 'a,button,.flip-card,.info-card,.skill-card,.social-btn,.cert-card,.exp-card,.stat-box';
   document.addEventListener('mouseover', function(e){ if (e.target.closest(sel)) ring.classList.add('hover'); });
   document.addEventListener('mouseout',  function(e){ if (e.target.closest(sel)) ring.classList.remove('hover'); });
 })();
