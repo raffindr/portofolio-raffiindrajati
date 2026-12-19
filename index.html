@@ -166,6 +166,14 @@ body::before {
 /* ===== CANVAS ===== */
 #particles-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 1; }
 
+/* ===== GEAR BACKGROUND ===== */
+.gear-layer {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+  color: var(--accent); opacity: 0.2;
+}
+.gear-layer g.gear * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
 /* ===== NAVBAR ===== */
 nav {
   position: fixed; top: 20px; left: 50%;
@@ -497,6 +505,7 @@ footer a { color: var(--accent); font-weight: 600; }
 <div id="scroll-progress"></div>
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
+<svg id="gearLayer" class="gear-layer" aria-hidden="true"></svg>
 <canvas id="particles-canvas"></canvas>
 
 <button id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☀️</button>
@@ -1122,6 +1131,63 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeM
     if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setOpen(!stack.classList.contains('open')); }
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+
+/* ===== MECHANICAL GEARS (calm) ===== */
+(function(){
+  var svg = document.getElementById('gearLayer'), NS = 'http://www.w3.org/2000/svg';
+  var M = 10, W, H, sc = 1, sy = 0, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function makeGear(N){
+    var pitch = M * N / 2, Ro = pitch + M, Rr = pitch - 1.25 * M, t = 360 / N, d = '';
+    function pt(r, a){ var q = a * Math.PI / 180; return (r*Math.cos(q)).toFixed(1) + ',' + (r*Math.sin(q)).toFixed(1); }
+    for (var i = 0; i < N; i++){
+      var a = i * t;
+      d += (i ? 'L' : 'M') + pt(Rr, a-.26*t) + 'L' + pt(Ro, a-.14*t) + 'L' + pt(Ro, a+.14*t) + 'L' + pt(Rr, a+.26*t);
+    }
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'gear');
+    function add(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); g.appendChild(e); }
+    add('path', {d: d + 'Z'});
+    add('circle', {r: Rr * 0.8});
+    add('circle', {r: Rr * 0.22});
+    for (var j = 0; j < 6; j++){
+      var b = j * 60 * Math.PI / 180;
+      add('circle', {cx: (Rr*0.5*Math.cos(b)).toFixed(1), cy: (Rr*0.5*Math.sin(b)).toFixed(1), r: Rr * 0.12});
+    }
+    svg.appendChild(g);
+    return {el: g, N: N, pitch: pitch};
+  }
+
+  var A = makeGear(26), B = makeGear(13), G = makeGear(34), pos = {}, B0 = 0;
+
+  function layout(){
+    W = window.innerWidth; H = window.innerHeight;
+    sc = W < 700 ? 0.65 : 1;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var phi = -40, rad = phi * Math.PI / 180, dist = (A.pitch + B.pitch) * sc;
+    pos.A = {x: W * 0.06, y: H * 0.94};
+    pos.B = {x: pos.A.x + dist * Math.cos(rad), y: pos.A.y + dist * Math.sin(rad)};
+    pos.G = {x: W * 0.94, y: H * 0.1};
+    // fase awal agar gigi A dan B saling masuk (bertaut)
+    B0 = phi + 180 - (360 / B.N) * (phi / (360 / A.N) + 0.5);
+    render(performance.now());
+  }
+
+  var smooth = 0;
+  function render(t){
+    smooth += (window.scrollY - smooth) * 0.08;
+    var s = (reduce ? 0 : t / 1000 * 4) + smooth * 0.04;
+    function put(g, p, r){ g.el.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ') rotate(' + r.toFixed(2) + ') scale(' + sc + ')'); }
+    put(A, pos.A, s);
+    put(B, pos.B, B0 - s * A.N / B.N);   // arah berlawanan, rasio sesuai jumlah gigi
+    put(G, pos.G, 20 - s * 0.5);
+  }
+  function loop(t){ render(t); requestAnimationFrame(loop); }
+
+  window.addEventListener('resize', layout);
+  layout();
+  if (!reduce) requestAnimationFrame(loop);
+  else window.addEventListener('scroll', function(){ render(0); });
 })();
 </script>
 </body>
