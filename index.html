@@ -826,12 +826,42 @@ footer a { color: var(--accent); font-weight: 600; }
     <h2 class="section-heading fade">Academic &amp; Engineering Projects</h2>
     <div class="grid-projects" id="projectGrid">
 
+<div class="flip-card fade" onclick="openModal(0)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <p class="project-title">Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings</p>
+            <p class="project-desc">First-author paper (R.E.M. Jurnal Vol. 11 No. 2, 2026, with Muroran Institute of Technology, Japan): built and validated a 3D LS-DYNA model (mesh convergence, 9 impact conditions) to analyze wear and failure mechanisms.</p>
+            <div class="tags-row"><span class="tag">Solid particle erosion</span><span class="tag">Cr₃C₂-NiCr coating</span><span class="tag">GH4720Li superalloy</span><span class="tag">FEA</span></div>
+          </div>
+          <div class="flip-back">
+            <svg width="36" height="36" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+            <p style="font-size:14px;font-weight:700;">View Project Details</p>
+            <button class="view-btn" onclick="event.stopPropagation(); openModal(0)">Open →</button>
+          </div>
+        </div>
+      </div>
+       
       <div class="flip-card fade" onclick="openModal(0)">
         <div class="flip-inner">
           <div class="flip-front">
             <p class="project-title">Erosive Wear Characteristics of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating</p>
             <p class="project-desc">Evaluating how a laser-cladded WC-Ni-Cr-Si coating improves the erosion resistance of SS316 stainless steel through erosion testing and material characterization.</p>
             <div class="tags-row"><span class="tag">Erosion</span><span class="tag">Laser Cladding</span><span class="tag">Material Characterization</span></div>
+          </div>
+          <div class="flip-back">
+            <svg width="36" height="36" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+            <p style="font-size:14px;font-weight:700;">View Project Details</p>
+            <button class="view-btn" onclick="event.stopPropagation(); openModal(0)">Open →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card fade" onclick="openModal(0)">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <p class="project-title">Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings</p>
+            <p class="project-desc">Co-author (Jurnal Asiimetrik Vol. 8 No. 1, 2026): contributed FEA simulations at five impact velocities (25–125 m/s), comparing stress and plastic strain in coated and uncoated specimens.</p>
+           <div class="tags-row"><span class="tag">Solid particle erosion</span><span class="tag">Cr₃C₂-NiCr coating</span><span class="tag">GH4720Li superalloy</span><span class="tag">FEA</span></div>
           </div>
           <div class="flip-back">
             <svg width="36" height="36" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
@@ -926,9 +956,19 @@ footer a { color: var(--accent); font-weight: 600; }
    pdf  : path file PDF (mis. 'project1.pdf') atau '' bila belum ada
    ppt  : link embed presentasi (Google Slides, dll) atau '' bila belum ada */
 var PROJECTS = [
-  {
+   {
+    title: 'Erosion Behavior of Cr₃C₂-NiCr Coated GH4720Li Superalloy Under Different Impact Angles and Erodent Sizes: A Finite Element Analysis',
+    desc: 'First-author paper (R.E.M. Jurnal Vol. 11 No. 2, 2026, with Muroran Institute of Technology, Japan): built and validated a 3D LS-DYNA model (mesh convergence, 9 impact conditions) to analyze wear and failure mechanisms.',
+    pdf: '', ppt: ''
+  },
+   {
     title: 'Erosive Wear Characteristics of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating',
     desc: 'Erosion is one of the primary causes of material degradation in industrial components operating in abrasive environments, particularly in the oil and gas industry. Although SS316 stainless steel exhibits excellent corrosion resistance, it remains susceptible to erosive wear caused by repeated impacts of solid particles. This study investigates the erosive wear characteristics of SS316 before and after the application of a 60WC–33Ni–3.5Cr–1.5Si coating deposited by laser cladding, using erosion testing and material characterization to evaluate the coating\'s effectiveness.',
+    pdf: '', ppt: ''
+  },
+   {
+    title: 'Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings',
+    desc: '•	Co-author (Jurnal Asiimetrik Vol. 8 No. 1, 2026): contributed FEA simulations at five impact velocities (25–125 m/s), comparing stress and plastic strain in coated and uncoated specimens.',
     pdf: '', ppt: ''
   },
   {
