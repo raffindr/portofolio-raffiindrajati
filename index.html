@@ -448,52 +448,50 @@ nav::-webkit-scrollbar { display: none; }
 .cert-sub   { opacity: 0.7; font-size: 13px; margin-top: 5px; }
 
 /* ===== MODAL ===== */
-function getFiles(p){
-  if (p.files) return p.files;
-  var f = [];
-  if (p.pdf && p.pdf.trim() !== '') f.push({ label: '📄 PDF', type: 'pdf', src: p.pdf });
-  if (p.ppt && p.ppt.trim() !== '') f.push({ label: '📊 Presentation', type: 'ppt', src: p.ppt });
-  return f;
+#modal {
+  position: fixed; inset: 0;
+  background: var(--modal-overlay);
+  display: none; align-items: center; justify-content: center;
+  z-index: 999; padding: 24px;
 }
-
-function showFile(files, i){
-  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT');
-  fP.classList.remove('active'); fS.classList.remove('active');
-  fP.removeAttribute('src'); fS.removeAttribute('src');
-  var frame = files[i].type === 'ppt' ? fS : fP;
-  frame.src = files[i].src;
-  frame.classList.add('active');
-  document.querySelectorAll('.embed-tab').forEach(function(b, k){
-    b.classList.toggle('active', k === i);
-  });
+#modal.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 960px;
+  background: var(--modal-bg); border-radius: 24px;
+  overflow: hidden; display: flex; flex-direction: column;
+  max-height: 90vh;
+  animation: slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
 }
-
-function openModal(index){
-  var p = PROJECTS[index], files = getFiles(p);
-  document.getElementById('modalTitle').textContent = p.title;
-  document.getElementById('modalDesc').textContent = p.desc;
-  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT'),
-      tabs = document.getElementById('embedTabs'), nf = document.getElementById('noFileMsg');
-  fP.classList.remove('active'); fS.classList.remove('active');
-  fP.removeAttribute('src'); fS.removeAttribute('src');
-  tabs.innerHTML = ''; nf.style.display = 'none'; tabs.style.display = 'flex';
-
-  if (!files.length){
-    nf.style.display = 'block'; tabs.style.display = 'none';
-  } else {
-    files.forEach(function(f, i){
-      var b = document.createElement('button');
-      b.className = 'embed-tab';
-      b.textContent = f.label;
-      b.onclick = function(){ showFile(files, i); };
-      tabs.appendChild(b);
-    });
-    showFile(files, 0);
-  }
-  document.getElementById('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(--modal-header);
 }
-
+.modal-header h4 { color: var(--modal-title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
+.modal-close-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: none;
+  background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0;
+}
+.modal-close-btn:hover { background: rgba(62,142,126,0.25); }
+.modal-close-btn path { stroke: var(--modal-title); }
+.modal-desc {
+  padding: 18px 24px; color: var(--modal-text); line-height: 1.75;
+  font-size: 14px; border-bottom: 1px solid rgba(62,142,126,0.3);
+  overflow-y: auto; max-height: 160px;
+}
+.embed-tabs { display: flex; gap: 8px; padding: 12px 24px; background: var(--embed-area); border-bottom: 1px solid rgba(62,142,126,0.3); }
+.embed-tab {
+  padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
+  cursor: pointer; border: 2px solid transparent; font-family: inherit;
+  background: transparent; color: var(--modal-title); opacity: 0.65; transition: all 0.2s;
+}
+.embed-tab.active { background: var(--c-mid); color: #E4EEEA; opacity: 1; }
+.embed-frame { display: none; width: 100%; height: 520px; border: none; background: #fff; }
+.embed-frame.active { display: block; }
+.no-file-msg { display: none; padding: 48px; text-align: center; color: var(--modal-text); opacity: 0.7; font-size: 14px; }
+   
 /* ===== FOOTER ===== */
 footer { position: relative; z-index: 2; text-align: center; padding: 60px 20px 80px; color: var(--text-muted); }
 footer h3 { font-size: 28px; font-weight: 800; color: var(--text-primary); }
@@ -1121,54 +1119,51 @@ function typeWriter(){ if (ti < txt.length){ document.getElementById('typing').t
 typeWriter();
 
 /* ===== MODAL ===== */
+function getFiles(p){
+  if (p.files) return p.files;
+  var f = [];
+  if (p.pdf && p.pdf.trim() !== '') f.push({ label: '📄 PDF', type: 'pdf', src: p.pdf });
+  if (p.ppt && p.ppt.trim() !== '') f.push({ label: '📊 Presentation', type: 'ppt', src: p.ppt });
+  return f;
+}
+
+function showFile(files, i){
+  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT');
+  fP.classList.remove('active'); fS.classList.remove('active');
+  fP.removeAttribute('src'); fS.removeAttribute('src');
+  var frame = files[i].type === 'ppt' ? fS : fP;
+  frame.src = files[i].src;
+  frame.classList.add('active');
+  document.querySelectorAll('.embed-tab').forEach(function(b, k){
+    b.classList.toggle('active', k === i);
+  });
+}
+
 function openModal(index){
-  var p = PROJECTS[index];
+  var p = PROJECTS[index], files = getFiles(p);
   document.getElementById('modalTitle').textContent = p.title;
   document.getElementById('modalDesc').textContent = p.desc;
   var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT'),
       tabs = document.getElementById('embedTabs'), nf = document.getElementById('noFileMsg');
-  fP.classList.remove('active'); fS.classList.remove('active'); fP.removeAttribute('src'); fS.removeAttribute('src');
+  fP.classList.remove('active'); fS.classList.remove('active');
+  fP.removeAttribute('src'); fS.removeAttribute('src');
   tabs.innerHTML = ''; nf.style.display = 'none'; tabs.style.display = 'flex';
-  var hasPDF = p.pdf && p.pdf.trim() !== '', hasPPT = p.ppt && p.ppt.trim() !== '';
-  if (!hasPDF && !hasPPT){ nf.style.display = 'block'; tabs.style.display = 'none'; }
-  else {
-    if (hasPDF){ var b = document.createElement('button'); b.className = 'embed-tab active'; b.textContent = '📄 PDF'; b.onclick = function(){ switchTab('pdf', p.pdf, p.ppt); }; tabs.appendChild(b); }
-    if (hasPPT){ var b2 = document.createElement('button'); b2.className = 'embed-tab' + (hasPDF ? '' : ' active'); b2.textContent = '📊 Presentation'; b2.onclick = function(){ switchTab('ppt', p.pdf, p.ppt); }; tabs.appendChild(b2); }
-    if (hasPDF){ fP.src = p.pdf; fP.classList.add('active'); } else { fS.src = p.ppt; fS.classList.add('active'); }
+
+  if (!files.length){
+    nf.style.display = 'block'; tabs.style.display = 'none';
+  } else {
+    files.forEach(function(f, i){
+      var b = document.createElement('button');
+      b.className = 'embed-tab';
+      b.textContent = f.label;
+      b.onclick = function(){ showFile(files, i); };
+      tabs.appendChild(b);
+    });
+    showFile(files, 0);
   }
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-function switchTab(which, pdfSrc, pptSrc){
-  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT'), btns = document.querySelectorAll('.embed-tab');
-  fP.classList.remove('active'); fS.classList.remove('active');
-  btns.forEach(function(b){ b.classList.remove('active'); });
-  if (which === 'pdf'){ fP.src = pdfSrc; fP.classList.add('active'); btns[0].classList.add('active'); }
-  else { fS.src = pptSrc; fS.classList.add('active'); btns[btns.length-1].classList.add('active'); }
-}
-function closeModal(){
-  document.getElementById('modal').classList.remove('open');
-  document.body.style.overflow = '';
-  document.getElementById('framePDF').removeAttribute('src');
-  document.getElementById('framePPT').removeAttribute('src');
-}
-function handleOverlayClick(e){ if (e.target === document.getElementById('modal')) closeModal(); }
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
-
-/* ===== PHOTO STACK ===== */
-(function(){
-  var stack = document.getElementById('photoStack'), hint = document.getElementById('photoHint');
-  function setOpen(open){
-    stack.classList.toggle('open', open);
-    stack.setAttribute('aria-expanded', open);
-    hint.textContent = open ? 'Klik lagi untuk menutup' : 'Klik foto untuk melihat semua';
-  }
-  stack.addEventListener('click', function(){ setOpen(!stack.classList.contains('open')); });
-  stack.addEventListener('keydown', function(e){
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setOpen(!stack.classList.contains('open')); }
-  });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
-})();
 
 /* ===== MECHANICAL GEARS (calm) ===== */
 (function(){
