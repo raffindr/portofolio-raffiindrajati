@@ -448,49 +448,51 @@ nav::-webkit-scrollbar { display: none; }
 .cert-sub   { opacity: 0.7; font-size: 13px; margin-top: 5px; }
 
 /* ===== MODAL ===== */
-#modal {
-  position: fixed; inset: 0;
-  background: var(--modal-overlay);
-  display: none; align-items: center; justify-content: center;
-  z-index: 999; padding: 24px;
+function getFiles(p){
+  if (p.files) return p.files;
+  var f = [];
+  if (p.pdf && p.pdf.trim() !== '') f.push({ label: '📄 PDF', type: 'pdf', src: p.pdf });
+  if (p.ppt && p.ppt.trim() !== '') f.push({ label: '📊 Presentation', type: 'ppt', src: p.ppt });
+  return f;
 }
-#modal.open { display: flex; }
-.modal-box {
-  width: 100%; max-width: 960px;
-  background: var(--modal-bg); border-radius: 24px;
-  overflow: hidden; display: flex; flex-direction: column;
-  max-height: 90vh;
-  animation: slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
+
+function showFile(files, i){
+  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT');
+  fP.classList.remove('active'); fS.classList.remove('active');
+  fP.removeAttribute('src'); fS.removeAttribute('src');
+  var frame = files[i].type === 'ppt' ? fS : fP;
+  frame.src = files[i].src;
+  frame.classList.add('active');
+  document.querySelectorAll('.embed-tab').forEach(function(b, k){
+    b.classList.toggle('active', k === i);
+  });
 }
-@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.modal-header {
-  padding: 16px 24px;
-  display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(--modal-header);
+
+function openModal(index){
+  var p = PROJECTS[index], files = getFiles(p);
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalDesc').textContent = p.desc;
+  var fP = document.getElementById('framePDF'), fS = document.getElementById('framePPT'),
+      tabs = document.getElementById('embedTabs'), nf = document.getElementById('noFileMsg');
+  fP.classList.remove('active'); fS.classList.remove('active');
+  fP.removeAttribute('src'); fS.removeAttribute('src');
+  tabs.innerHTML = ''; nf.style.display = 'none'; tabs.style.display = 'flex';
+
+  if (!files.length){
+    nf.style.display = 'block'; tabs.style.display = 'none';
+  } else {
+    files.forEach(function(f, i){
+      var b = document.createElement('button');
+      b.className = 'embed-tab';
+      b.textContent = f.label;
+      b.onclick = function(){ showFile(files, i); };
+      tabs.appendChild(b);
+    });
+    showFile(files, 0);
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
-.modal-header h4 { color: var(--modal-title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
-.modal-close-btn {
-  width: 36px; height: 36px; border-radius: 50%; border: none;
-  background: transparent; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0;
-}
-.modal-close-btn:hover { background: rgba(62,142,126,0.25); }
-.modal-close-btn path { stroke: var(--modal-title); }
-.modal-desc {
-  padding: 18px 24px; color: var(--modal-text); line-height: 1.75;
-  font-size: 14px; border-bottom: 1px solid rgba(62,142,126,0.3);
-  overflow-y: auto; max-height: 160px;
-}
-.embed-tabs { display: flex; gap: 8px; padding: 12px 24px; background: var(--embed-area); border-bottom: 1px solid rgba(62,142,126,0.3); }
-.embed-tab {
-  padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
-  cursor: pointer; border: 2px solid transparent; font-family: inherit;
-  background: transparent; color: var(--modal-title); opacity: 0.65; transition: all 0.2s;
-}
-.embed-tab.active { background: var(--c-mid); color: #E4EEEA; opacity: 1; }
-.embed-frame { display: none; width: 100%; height: 520px; border: none; background: #fff; }
-.embed-frame.active { display: block; }
-.no-file-msg { display: none; padding: 48px; text-align: center; color: var(--modal-text); opacity: 0.7; font-size: 14px; }
 
 /* ===== FOOTER ===== */
 footer { position: relative; z-index: 2; text-align: center; padding: 60px 20px 80px; color: var(--text-muted); }
@@ -961,12 +963,14 @@ var PROJECTS = [
     desc: 'First-author paper (R.E.M. Jurnal Vol. 11 No. 2, 2026, with Muroran Institute of Technology, Japan): built and validated a 3D LS-DYNA model (mesh convergence, 9 impact conditions) to analyze wear and failure mechanisms.',
     files: [
     { label: '📄 PAPER',  type: 'pdf', src: 'PROJECT 1.pdf' },
-    { label: '📄 Presentation', type: 'pdf', src: 'PROJECT 1.2.pdf' } ]
+    { label: '📊 Presentation', type: 'pdf', src: 'PROJECT 1.2.pdf' } ]
   },
    {
     title: 'Erosive Wear Characteristics of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating',
     desc: 'Erosion is one of the primary causes of material degradation in industrial components operating in abrasive environments, particularly in the oil and gas industry. Although SS316 stainless steel exhibits excellent corrosion resistance, it remains susceptible to erosive wear caused by repeated impacts of solid particles. This study investigates the erosive wear characteristics of SS316 before and after the application of a 60WC–33Ni–3.5Cr–1.5Si coating deposited by laser cladding, using erosion testing and material characterization to evaluate the coating\'s effectiveness.',
-    pdf: '', ppt: ''
+    files: [
+    { label: '📄 PAPER',  type: 'pdf', src: 'xx.pdf' },
+    { label: '📊 Presentation', type: 'pdf', src: 'xx.pdf' } ]
   },
    {
     title: 'Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings',
@@ -978,12 +982,14 @@ var PROJECTS = [
     title: 'Finite Element Analysis on Abrasive Wear Behavior of SKD 11 Tool Steel with Ti and Cr Based Hard Coatings',
     desc: 'Abrasive wear is one of the primary causes of failure in tooling and machine components. This study employs finite element analysis (FEA) to investigate the abrasive wear behaviour of SKD11 tool steel coated with TiN, TiAlN, CrN, and AlCrN. Single-asperity scratch simulations were performed to compare the coatings based on stress distribution, plastic deformation, and wear characteristics, in order to identify the most effective coating for extending tooling service life.',
     files: [
-    { label: '📄 Presentation',  type: 'pdf', src: 'PROJECT 4.pdf' } ]
+    { label: '📊 Presentation',  type: 'pdf', src: 'PROJECT 4.pdf' } ]
   },
   {
     title: 'Integrated Rice Thresher and Dryer Machine (IRTD)',
     desc: 'The Integrated Rice Thresher and Dryer (IRTD) integrates paddy threshing and drying into a single system to address low post-harvest efficiency. Powered by a 1 HP electric motor, the threshing unit uses 12 wooden bars fitted with steel nails, rotating at an average of 700 rpm. The drying unit uses an LPG-fuelled infrared burner operating at an optimum 78 °C. This project earned 3rd Place in the National Student Innovation Competition (Food Category) 2023.',
-    pdf: '', ppt: ''
+    files: [
+    { label: '📄 PAPER',  type: 'pdf', src: 'xx.pdf' },
+    { label: '📊 Presentation', type: 'pdf', src: 'xx.pdf' } ]
   }
 ];
 
