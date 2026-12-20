@@ -39,11 +39,11 @@
   --dot-ring: #123B36;
   --particle-dot: rgba(228,238,234,0.6);
   --particle-line: 228,238,234;
-  --modal-overlay: rgba(6,24,21,0.78);
-  --modal-bg: #E4EEEA;
-  --modal-header: #d5e5de;
-  --modal-text: #2b4a45;
-  --modal-title: #123B36;
+  ---overlay: rgba(6,24,21,0.78);
+  ---bg: #E4EEEA;
+  ---header: #d5e5de;
+  ---text: #2b4a45;
+  ---title: #123B36;
   --embed-area: #d5e5de;
   --slot-bg: rgba(62,142,126,0.15);
 }
@@ -69,11 +69,11 @@
   --dot-ring: #E4EEEA;
   --particle-dot: rgba(18,59,54,0.5);
   --particle-line: 18,59,54;
-  --modal-overlay: rgba(18,59,54,0.6);
-  --modal-bg: #123B36;
-  --modal-header: #0d2c28;
-  --modal-text: #cfe3d9;
-  --modal-title: #E4EEEA;
+  ---overlay: rgba(18,59,54,0.6);
+  ---bg: #123B36;
+  ---header: #0d2c28;
+  ---text: #cfe3d9;
+  ---title: #E4EEEA;
   --embed-area: #0d2c28;
   --slot-bg: rgba(169,205,184,0.15);
 }
@@ -447,37 +447,37 @@ nav::-webkit-scrollbar { display: none; }
 .cert-title { font-weight: 800; font-size: 14px; line-height: 1.45; }
 .cert-sub   { opacity: 0.7; font-size: 13px; margin-top: 5px; }
 
-/* ===== MODAL ===== */
-#modal {
+/* =====  ===== */
+# {
   position: fixed; inset: 0;
-  background: var(--modal-overlay);
+  background: var(---overlay);
   display: none; align-items: center; justify-content: center;
   z-index: 999; padding: 24px;
 }
-#modal.open { display: flex; }
-.modal-box {
+#.open { display: flex; }
+.-box {
   width: 100%; max-width: 960px;
-  background: var(--modal-bg); border-radius: 24px;
+  background: var(---bg); border-radius: 24px;
   overflow: hidden; display: flex; flex-direction: column;
   max-height: 90vh;
   animation: slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
 }
 @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.modal-header {
+.-header {
   padding: 16px 24px;
   display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(--modal-header);
+  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(---header);
 }
-.modal-header h4 { color: var(--modal-title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
-.modal-close-btn {
+.-header h4 { color: var(---title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
+.-close-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none;
   background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0;
 }
-.modal-close-btn:hover { background: rgba(62,142,126,0.25); }
-.modal-close-btn path { stroke: var(--modal-title); }
-.modal-desc {
-  padding: 18px 24px; color: var(--modal-text); line-height: 1.75;
+.-close-btn:hover { background: rgba(62,142,126,0.25); }
+.-close-btn path { stroke: var(---title); }
+.-desc {
+  padding: 18px 24px; color: var(---text); line-height: 1.75;
   font-size: 14px; border-bottom: 1px solid rgba(62,142,126,0.3);
   overflow-y: auto; max-height: 160px;
 }
@@ -485,12 +485,12 @@ nav::-webkit-scrollbar { display: none; }
 .embed-tab {
   padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
   cursor: pointer; border: 2px solid transparent; font-family: inherit;
-  background: transparent; color: var(--modal-title); opacity: 0.65; transition: all 0.2s;
+  background: transparent; color: var(---title); opacity: 0.65; transition: all 0.2s;
 }
 .embed-tab.active { background: var(--c-mid); color: #E4EEEA; opacity: 1; }
 .embed-frame { display: none; width: 100%; height: 520px; border: none; background: #fff; }
 .embed-frame.active { display: block; }
-.no-file-msg { display: none; padding: 48px; text-align: center; color: var(--modal-text); opacity: 0.7; font-size: 14px; }
+.no-file-msg { display: none; padding: 48px; text-align: center; color: var(---text); opacity: 0.7; font-size: 14px; }
    
 /* ===== FOOTER ===== */
 footer { position: relative; z-index: 2; text-align: center; padding: 60px 20px 80px; color: var(--text-muted); }
@@ -826,7 +826,7 @@ footer a { color: var(--accent); font-weight: 600; }
     <h2 class="section-heading fade">Academic &amp; Engineering Projects</h2>
     <div class="grid-projects" id="projectGrid">
 
-<div class="flip-card fade" onclick="openModal(0)">
+<div class="flip-card fade" onclick="open(0)">
         <div class="flip-inner">
           <div class="flip-front">
             <p class="project-title">Erosion Behavior of Cr₃C₂-NiCr Coated GH4720Li Superalloy Under Different Impact Angles and Erodent Sizes: A Finite Element Analysis</p>
@@ -836,12 +836,12 @@ footer a { color: var(--accent); font-weight: 600; }
           <div class="flip-back">
             <svg width="36" height="36" fill="currentColor" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
             <p style="font-size:14px;font-weight:700;">View Project Details</p>
-            <button class="view-btn" onclick="event.stopPropagation(); openModal(0)">Open →</button>
+            <button class="view-btn" onclick="event.stopPropagation(); open(0)">Open →</button>
           </div>
         </div>
       </div>
        
-      <div class="flip-card fade" onclick="openModal(0)">
+      <div class="flip-card fade" onclick="open(0)">
         <div class="flip-inner">
           <div class="flip-front">
             <p class="project-title">Erosive Wear Characteristics of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating</p>
@@ -1164,6 +1164,28 @@ function openModal(index){
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('framePDF').removeAttribute('src');
+  document.getElementById('framePPT').removeAttribute('src');
+}
+
+function handleOverlayClick(e){
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeModal();
+});
+
+/* Nomor kartu otomatis sesuai urutan PROJECTS (menimpa onclick di HTML) */
+document.querySelectorAll('#projectGrid .flip-card').forEach(function(card, i){
+  card.onclick = function(){ openModal(i); };
+  var btn = card.querySelector('.view-btn');
+  if (btn) btn.onclick = function(e){ e.stopPropagation(); openModal(i); };
+});
 
 /* ===== MECHANICAL GEARS (calm) ===== */
 (function(){
