@@ -39,11 +39,11 @@
   --dot-ring: #123B36;
   --particle-dot: rgba(228,238,234,0.6);
   --particle-line: 228,238,234;
-  ---overlay: rgba(6,24,21,0.78);
-  ---bg: #E4EEEA;
-  ---header: #d5e5de;
-  ---text: #2b4a45;
-  ---title: #123B36;
+  --modal-overlay: rgba(6,24,21,0.78);
+  --modal-bg: #E4EEEA;
+  --modal-header: #d5e5de;
+  --modal-text: #2b4a45;
+  --modal-title: #123B36;
   --embed-area: #d5e5de;
   --slot-bg: rgba(62,142,126,0.15);
 }
@@ -69,11 +69,11 @@
   --dot-ring: #E4EEEA;
   --particle-dot: rgba(18,59,54,0.5);
   --particle-line: 18,59,54;
-  ---overlay: rgba(18,59,54,0.6);
-  ---bg: #123B36;
-  ---header: #0d2c28;
-  ---text: #cfe3d9;
-  ---title: #E4EEEA;
+  --modal-overlay: rgba(18,59,54,0.6);
+  --modal-bg: #123B36;
+  --modal-header: #0d2c28;
+  --modal-text: #cfe3d9;
+  --modal-title: #E4EEEA;
   --embed-area: #0d2c28;
   --slot-bg: rgba(169,205,184,0.15);
 }
@@ -447,37 +447,37 @@ nav::-webkit-scrollbar { display: none; }
 .cert-title { font-weight: 800; font-size: 14px; line-height: 1.45; }
 .cert-sub   { opacity: 0.7; font-size: 13px; margin-top: 5px; }
 
-/* =====  ===== */
-# {
+/* ===== MODAL ===== */
+#modal {
   position: fixed; inset: 0;
-  background: var(---overlay);
+  background: var(--modal-overlay);
   display: none; align-items: center; justify-content: center;
   z-index: 999; padding: 24px;
 }
-#.open { display: flex; }
-.-box {
+#modal.open { display: flex; }
+.modal-box {
   width: 100%; max-width: 960px;
-  background: var(---bg); border-radius: 24px;
+  background: var(--modal-bg); border-radius: 24px;
   overflow: hidden; display: flex; flex-direction: column;
   max-height: 90vh;
   animation: slideUp 0.3s cubic-bezier(0.22,1,0.36,1);
 }
 @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.-header {
+.modal-header {
   padding: 16px 24px;
   display: flex; justify-content: space-between; align-items: center;
-  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(---header);
+  border-bottom: 1px solid rgba(62,142,126,0.3); background: var(--modal-header);
 }
-.-header h4 { color: var(---title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
-.-close-btn {
+.modal-header h4 { color: var(--modal-title); font-weight: 800; font-size: 16px; margin: 0; flex: 1; padding-right: 16px; }
+.modal-close-btn {
   width: 36px; height: 36px; border-radius: 50%; border: none;
   background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0;
 }
-.-close-btn:hover { background: rgba(62,142,126,0.25); }
-.-close-btn path { stroke: var(---title); }
-.-desc {
-  padding: 18px 24px; color: var(---text); line-height: 1.75;
+.modal-close-btn:hover { background: rgba(62,142,126,0.25); }
+.modal-close-btn path { stroke: var(--modal-title); }
+.modal-desc {
+  padding: 18px 24px; color: var(--modal-text); line-height: 1.75;
   font-size: 14px; border-bottom: 1px solid rgba(62,142,126,0.3);
   overflow-y: auto; max-height: 160px;
 }
@@ -485,12 +485,12 @@ nav::-webkit-scrollbar { display: none; }
 .embed-tab {
   padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
   cursor: pointer; border: 2px solid transparent; font-family: inherit;
-  background: transparent; color: var(---title); opacity: 0.65; transition: all 0.2s;
+  background: transparent; color: var(--modal-title); opacity: 0.65; transition: all 0.2s;
 }
 .embed-tab.active { background: var(--c-mid); color: #E4EEEA; opacity: 1; }
 .embed-frame { display: none; width: 100%; height: 520px; border: none; background: #fff; }
 .embed-frame.active { display: block; }
-.no-file-msg { display: none; padding: 48px; text-align: center; color: var(---text); opacity: 0.7; font-size: 14px; }
+.no-file-msg { display: none; padding: 48px; text-align: center; color: var(--modal-text); opacity: 0.7; font-size: 14px; }
    
 /* ===== FOOTER ===== */
 footer { position: relative; z-index: 2; text-align: center; padding: 60px 20px 80px; color: var(--text-muted); }
@@ -966,9 +966,7 @@ var PROJECTS = [
    {
     title: 'Erosive Wear Characteristics of SS316 with 60WC-33Ni-3.5Cr-1.5Si Laser Cladding Coating',
     desc: 'Erosion is one of the primary causes of material degradation in industrial components operating in abrasive environments, particularly in the oil and gas industry. Although SS316 stainless steel exhibits excellent corrosion resistance, it remains susceptible to erosive wear caused by repeated impacts of solid particles. This study investigates the erosive wear characteristics of SS316 before and after the application of a 60WC–33Ni–3.5Cr–1.5Si coating deposited by laser cladding, using erosion testing and material characterization to evaluate the coating\'s effectiveness.',
-    files: [
-    { label: '📄 PAPER',  type: 'pdf', src: 'xx.pdf' },
-    { label: '📊 Presentation', type: 'pdf', src: 'xx.pdf' } ]
+    files: []
   },
    {
     title: 'Finite Element Analysis of Impact-Velocity Effects on the Erosion Behavior of GH4720Li Superalloy-Based Cr₃C₂ Coatings',
@@ -980,14 +978,12 @@ var PROJECTS = [
     title: 'Finite Element Analysis on Abrasive Wear Behavior of SKD 11 Tool Steel with Ti and Cr Based Hard Coatings',
     desc: 'Abrasive wear is one of the primary causes of failure in tooling and machine components. This study employs finite element analysis (FEA) to investigate the abrasive wear behaviour of SKD11 tool steel coated with TiN, TiAlN, CrN, and AlCrN. Single-asperity scratch simulations were performed to compare the coatings based on stress distribution, plastic deformation, and wear characteristics, in order to identify the most effective coating for extending tooling service life.',
     files: [
-    { label: '📄 PAPER',  type: 'pdf', src: 'PROJECT 4.pdf' } ]
+    { label: '📊 Presentation',  type: 'pdf', src: 'PROJECT 4.pdf' } ]
   },
   {
     title: 'Integrated Rice Thresher and Dryer Machine (IRTD)',
     desc: 'The Integrated Rice Thresher and Dryer (IRTD) integrates paddy threshing and drying into a single system to address low post-harvest efficiency. Powered by a 1 HP electric motor, the threshing unit uses 12 wooden bars fitted with steel nails, rotating at an average of 700 rpm. The drying unit uses an LPG-fuelled infrared burner operating at an optimum 78 °C. This project earned 3rd Place in the National Student Innovation Competition (Food Category) 2023.',
-    files: [
-    { label: '📄 PAPER',  type: 'pdf', src: 'xx.pdf' },
-    { label: '📊 Presentation', type: 'pdf', src: 'xx.pdf' } ]
+    files: []
   }
 ];
 
