@@ -983,7 +983,8 @@ var PROJECTS = [
   {
     title: 'Integrated Rice Thresher and Dryer Machine (IRTD)',
     desc: 'The Integrated Rice Thresher and Dryer (IRTD) integrates paddy threshing and drying into a single system to address low post-harvest efficiency. Powered by a 1 HP electric motor, the threshing unit uses 12 wooden bars fitted with steel nails, rotating at an average of 700 rpm. The drying unit uses an LPG-fuelled infrared burner operating at an optimum 78 °C. This project earned 3rd Place in the National Student Innovation Competition (Food Category) 2023.',
-    files: []
+    files: [
+    { label: '📊 Presentation',  type: 'ppt', src: 'https://canva.link/0uoe6gw2mphw9wc' }]
   }
 ];
 
@@ -1183,6 +1184,21 @@ document.querySelectorAll('#projectGrid .flip-card').forEach(function(card, i){
   if (btn) btn.onclick = function(e){ e.stopPropagation(); openModal(i); };
 });
 
+/* ===== PHOTO STACK ===== */
+(function(){
+  var stack = document.getElementById('photoStack'), hint = document.getElementById('photoHint');
+  function setOpen(open){
+    stack.classList.toggle('open', open);
+    stack.setAttribute('aria-expanded', open);
+    hint.textContent = open ? 'Click again to close' : 'Open to see all';
+  }
+  stack.addEventListener('click', function(){ setOpen(!stack.classList.contains('open')); });
+  stack.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setOpen(!stack.classList.contains('open')); }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+})();
+   
 /* ===== MECHANICAL GEARS (calm) ===== */
 (function(){
   var svg = document.getElementById('gearLayer'), NS = 'http://www.w3.org/2000/svg';
